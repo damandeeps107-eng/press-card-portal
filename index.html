@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Press Registry of India | Ministry of Information & Broadcasting</title>
+    <meta name="description" content="Official Press Card Registration and Accreditation Portal. Government of India, Ministry of Information & Broadcasting.">
+    
+    <!-- Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Remix Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet"/>
+
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="gov-theme">
+
+    <!-- Government Top Accessibility Bar -->
+    <div class="gov-top-bar">
+        <div class="container gov-top-container">
+            <div class="gov-top-left">
+                <span class="flag-icon">🌐</span>
+                <span>OFFICIAL PRESS ACCREDITATION PORTAL</span>
+            </div>
+            <div class="gov-top-right">
+                <a href="#skip" class="top-nav-link" onclick="switchPage('apply')">Skip to Main Content</a>
+                <span class="divider">|</span>
+                <div class="accessibility-controls">
+                    <span>Text Size:</span>
+                    <button onclick="changeFontSize('decrease')" aria-label="Decrease font size">A-</button>
+                    <button onclick="changeFontSize('reset')" aria-label="Reset font size">A</button>
+                    <button onclick="changeFontSize('increase')" aria-label="Increase font size">A+</button>
+                </div>
+                <span class="divider">|</span>
+                <div class="language-selector">
+                    <button onclick="alert('Translation under process.')">हिन्दी</button>
+                    <span class="divider">/</span>
+                    <button class="active">English</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Official Header Navigation -->
+    <header class="site-header" id="header">
+        <div class="container nav-container">
+            <a href="#" class="brand-logo" onclick="switchPage('home')">
+                <div class="logo-emblem">
+                    <i class="ri-award-line"></i>
+                </div>
+                <div class="logo-text">
+                    <span class="brand-name">PRESS REGISTRY BOARD</span>
+                    <span class="brand-tag">National Media Accreditation Board • Verified Credentials</span>
+                </div>
+            </a>
+
+            <nav class="nav-menu" id="nav-menu">
+                <ul class="nav-list">
+                    <li><a href="#home" class="nav-link active" onclick="switchPage('home')">Home</a></li>
+                    <li><a href="#about" class="nav-link" onclick="switchPage('about')">About Council</a></li>
+                    <li><a href="#apply" class="nav-link" onclick="switchPage('apply')">Apply for Card</a></li>
+                    <li><a href="#track" class="nav-link" onclick="switchPage('track')">Track Status</a></li>
+                    <li><a href="#contact" class="nav-link" onclick="switchPage('contact')">Contact Support</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-cta-group">
+                <!-- User Login/Profile Dropdown -->
+                <div id="user-profile-nav" class="user-profile-menu" style="position: relative; display: none;">
+                    <button class="btn btn-secondary" onclick="toggleUserProfileDropdown()" style="display: flex; align-items: center; gap: 8px;">
+                        <i class="ri-user-star-line text-gold"></i>
+                        <span id="user-nav-name">User</span>
+                        <i class="ri-arrow-down-s-line"></i>
+                    </button>
+                    <div id="user-nav-dropdown" class="user-dropdown-card" style="display: none; position: absolute; top: 110%; right: 0; background: var(--bg-primary); border: 1px solid var(--border-color); border-radius: 12px; box-shadow: var(--shadow-hover); width: 240px; z-index: 110; padding: 12px;">
+                        <div class="dropdown-header" style="padding: 4px 8px 10px;">
+                            <h5 id="dropdown-user-name" style="font-size: 14px; font-weight: 700; color: var(--text-primary);">Name</h5>
+                            <span id="dropdown-user-phone" style="font-size: 11px; color: var(--text-secondary);">Phone</span>
+                        </div>
+                        <div class="dropdown-divider" style="height: 1px; background-color: var(--border-color); margin: 6px 0;"></div>
+                        <a href="#apply" onclick="switchPage('apply'); toggleUserProfileDropdown();" style="display: flex; align-items: center; gap: 10px; padding: 8px; text-decoration: none; color: var(--text-primary); font-size: 13px; font-weight: 500; border-radius: 6px;" onmouseover="this.style.backgroundColor='var(--bg-secondary)'" onmouseout="this.style.backgroundColor='transparent'"><i class="ri-newspaper-line"></i> My Press Card</a>
+                        <a href="#logout" onclick="handleUserLogout(); toggleUserProfileDropdown();" style="display: flex; align-items: center; gap: 10px; padding: 8px; text-decoration: none; color: var(--danger); font-size: 13px; font-weight: 600; border-radius: 6px;" onmouseover="this.style.backgroundColor='rgba(239,68,68,0.05)'" onmouseout="this.style.backgroundColor='transparent'"><i class="ri-logout-box-r-line"></i> Sign Out</a>
+                    </div>
+                </div>
+                <button id="nav-login-btn" class="btn btn-secondary" onclick="openLoginModal()">
+                    <i class="ri-login-box-line"></i> Sign In
+                </button>
+                <button class="btn btn-primary" onclick="switchPage('apply')">
+                    Apply Online <i class="ri-arrow-right-line"></i>
+                </button>
+                <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle Menu">
+                    <i class="ri-menu-line"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- News Marquee Notice Ticker -->
+    <div class="notice-ticker-bar">
+        <div class="ticker-label">NOTIFICATIONS:</div>
+        <div class="ticker-content">
+            <marquee behavior="scroll" direction="left" scrollamount="6" onmouseover="this.stop();" onmouseout="this.start();">
+                📢 Press Accreditation Guidelines 2026 are active. Applicants must submit verified Aadhaar credentials. | 📰 Only accredited journalists representing registered media houses are eligible for press credentials. | ⚖️ False declaration of details will attract legal penalties under section 192A of the Press Act.
+            </marquee>
+        </div>
+    </div>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer-overlay" id="drawer-overlay"></div>
+    <div class="mobile-drawer" id="mobile-drawer">
+        <div class="drawer-header">
+            <div class="brand-logo">
+                <div class="logo-emblem"><i class="ri-government-line"></i></div>
+                <div class="logo-text">
+                    <span class="brand-name">Press Registry</span>
+                </div>
+            </div>
+            <button class="drawer-close" id="drawer-close"><i class="ri-close-line"></i></button>
+        </div>
+        <div class="drawer-body">
+            <ul class="drawer-links">
+                <li><a href="#home" class="drawer-link active" onclick="switchPage('home'); closeDrawer();">Home</a></li>
+                <li><a href="#about" class="drawer-link" onclick="switchPage('about'); closeDrawer();">About Council</a></li>
+                <li><a href="#apply" class="drawer-link" onclick="switchPage('apply'); closeDrawer();">Apply for Card</a></li>
+                <li><a href="#track" class="drawer-link" onclick="switchPage('track'); closeDrawer();">Track Status</a></li>
+                <li><a href="#contact" class="drawer-link" onclick="switchPage('contact'); closeDrawer();">Contact Support</a></li>
+            </ul>
+            <div class="drawer-cta">
+                <button id="drawer-login-btn" class="btn btn-secondary btn-block" style="margin-bottom: 8px;" onclick="openLoginModal(); closeDrawer();">Sign In</button>
+                <button id="drawer-logout-btn" class="btn btn-secondary btn-block text-red" style="margin-bottom: 8px; display: none;" onclick="handleUserLogout(); closeDrawer();">Sign Out</button>
+                <button class="btn btn-primary btn-block" onclick="switchPage('apply'); closeDrawer();">Apply Online</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Container for SPA Pages -->
+    <main class="main-content">
+
+        <!-- HOME PAGE -->
+        <section id="page-home" class="page-section active">
+            <!-- Hero Section -->
+            <div class="hero-section">
+                <!-- Guilloche/Security Lines Background Vector placeholder -->
+                <div class="security-pattern-overlay"></div>
+                <div class="container hero-container">
+                    <div class="hero-content fade-up">
+                        <span class="hero-badge"><i class="ri-lock-check-line"></i> Accredited Official Registry Board</span>
+                        <h1 class="hero-title">Apply for Your Official Press Card Online</h1>
+                        <p class="hero-subtitle">Online application and identity verification portal for media personnel, journalists, and press card accreditation. Verify credentials and print digital cards in minutes.</p>
+                        <div class="hero-actions">
+                            <button class="btn btn-primary btn-lg" onclick="switchPage('apply')">Apply Online <i class="ri-arrow-right-line"></i></button>
+                            <button class="btn btn-secondary btn-lg" onclick="switchPage('track')">Track Registration</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Grid Section -->
+            <div class="features-section py-2">
+                <div class="container">
+                    <div class="section-header text-center fade-up">
+                        <h2>Accreditation Services Panel</h2>
+                        <p>Authorized portal services for digital verification and media house authentication</p>
+                    </div>
+                    <div class="features-grid">
+                        <div class="feature-card hover-lift fade-up">
+                            <div class="feature-icon"><i class="ri-file-text-line"></i></div>
+                            <h3>Fast Application</h3>
+                            <p>Register professional logs and verify credentials online in less than 5 minutes.</p>
+                        </div>
+                        <div class="feature-card hover-lift fade-up">
+                            <div class="feature-icon"><i class="ri-shield-user-line"></i></div>
+                            <h3>Secure Document Upload</h3>
+                            <p>Verification papers are processed using secure government registry protocols.</p>
+                        </div>
+                        <div class="feature-card hover-lift fade-up">
+                            <div class="feature-icon"><i class="ri-search-eye-line"></i></div>
+                            <h3>Application Tracking</h3>
+                            <p>Real-time verification queue monitoring with direct reference lookups.</p>
+                        </div>
+                        <div class="feature-card hover-lift fade-up">
+                            <div class="feature-icon"><i class="ri-verified-badge-line"></i></div>
+                            <h3>Quick Verification</h3>
+                            <p>Expedited background review by National Media Accreditation Committees.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Stats Section -->
+            <div class="stats-section py-2">
+                <div class="container">
+                    <div class="stats-grid">
+                        <div class="stat-card text-center">
+                            <div class="stat-num" data-target="24">0</div>
+                            <p class="stat-label">Hours Avg. Review Time</p>
+                        </div>
+                        <div class="stat-card text-center">
+                            <div class="stat-num" data-target="15">0</div>
+                            <p class="stat-label">Thousand Accredited Members</p>
+                        </div>
+                        <div class="stat-card text-center">
+                            <div class="stat-num" data-target="99">0</div>
+                            <p class="stat-label">Verification Rate %</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ABOUT PAGE -->
+        <section id="page-about" class="page-section">
+            <div class="container py-2">
+                <div class="about-hero fade-up text-center">
+                    <span class="section-tag">About Press Registry Board</span>
+                    <h2>Press Accreditation Board</h2>
+                    <p class="lead-text">Established to maintain authentic registries of media personnel and issue press credentials under professional accreditation guidelines.</p>
+                </div>
+
+                <div class="about-grid py-2">
+                    <div class="about-content fade-up">
+                        <h3>Accreditation Objectives</h3>
+                        <p>We work to enable a free, responsible, and secure media ecosystem. Our portal verifies details of media correspondents, photographers, and editors to issue authentic credentials.</p>
+                        <p>The Press Accreditation Board coordinates with media houses to verify journalists, ensuring authentic access to corporate briefings, press conferences, and media events.</p>
+                    </div>
+                    <div class="about-illustration fade-up">
+                        <div class="about-image-card">
+                            <i class="ri-award-fill big-icon"></i>
+                            <div class="badge-text" style="color: var(--text-primary); font-weight: 700;">Certified Accreditation Council</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mission-vision-grid py-2">
+                    <div class="about-card hover-lift fade-up">
+                        <div class="card-icon"><i class="ri-compass-line"></i></div>
+                        <h3>Our Mission</h3>
+                        <p>To establish standard, transparent credentials verification systems for correspondents, photographers, and editors across India.</p>
+                    </div>
+                    <div class="about-card hover-lift fade-up">
+                        <div class="card-icon"><i class="ri-eye-line"></i></div>
+                        <h3>Our Vision</h3>
+                        <p>To optimize national press access protocols, secure identity authentication, and strengthen journalistic freedom across media sectors.</p>
+                    </div>
+                    <div class="about-card hover-lift fade-up">
+                        <div class="card-icon"><i class="ri-shield-check-line"></i></div>
+                        <h3>Why Choose Us</h3>
+                        <p>We provide authorized, legally valid credentials, high-security digital ID cards, and direct database lookups for verification officers.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- APPLICATION FORM PAGE -->
+        <section id="page-apply" class="page-section">
+            <div class="container py-2">
+                <!-- 1. USER LOGIN WARNING CARD (Shown if not logged in) -->
+                <div id="apply-login-warning" class="success-card fade-up" style="max-width: 540px; margin: 60px auto;">
+                    <div class="success-icon-wrapper" style="background-color: rgba(11, 34, 101, 0.08); color: var(--accent);">
+                        <i class="ri-user-shared-line"></i>
+                    </div>
+                    <h2>Verification Login Required</h2>
+                    <p>To submit a Press Card application or view your credentials, you must first verify your mobile identity.</p>
+                    
+                    <div class="success-actions" style="margin-top: 24px;">
+                        <button class="btn btn-primary btn-lg btn-block" onclick="openLoginModal()"><i class="ri-login-box-line"></i> Sign In to Proceed</button>
+                    </div>
+                </div>
+
+                <!-- 2. APPLICATION FORM WRAPPER (Shown if logged in and has NO application) -->
+                <div id="apply-form-container" class="form-wrapper fade-up" style="display: none;">
+                    <div class="form-header text-center">
+                        <h2>Press Card Application</h2>
+                        <p>Fill out the multi-section form below to submit your verification details.</p>
+                        
+                        <!-- Multi-step Form Progress Indicator -->
+                        <div class="steps-indicator">
+                            <div class="step-dot active" id="step-dot-1" onclick="goToStep(1)">
+                                <span class="step-num">1</span>
+                                <span class="step-name">Personal Details</span>
+                            </div>
+                            <div class="step-line" id="step-line-1"></div>
+                            <div class="step-dot" id="step-dot-2" onclick="goToStep(2)">
+                                <span class="step-num">2</span>
+                                <span class="step-name">Address Info</span>
+                            </div>
+                            <div class="step-line" id="step-line-2"></div>
+                            <div class="step-dot" id="step-dot-3" onclick="goToStep(3)">
+                                <span class="step-num">3</span>
+                                <span class="step-name">Identity Details</span>
+                            </div>
+                            <div class="step-line" id="step-line-3"></div>
+                            <div class="step-dot" id="step-dot-4" onclick="goToStep(4)">
+                                <span class="step-num">4</span>
+                                <span class="step-name">Document Upload</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form id="press-apply-form" onsubmit="handleFormSubmit(event)">
+                        <!-- STEP 1: Personal Details -->
+                        <div class="form-step-content active" id="form-step-1">
+                            <h3 class="step-title"><i class="ri-user-line"></i> Personal Details</h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="fullName">Full Name <span class="required">*</span></label>
+                                    <input type="text" id="fullName" class="form-input" placeholder="e.g. Gurpreet Singh" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="fatherName">Father's Name <span class="required">*</span></label>
+                                    <input type="text" id="fatherName" class="form-input" placeholder="Father's full name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="dob">Date of Birth <span class="required">*</span></label>
+                                    <input type="date" id="dob" class="form-input" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="gender">Gender <span class="required">*</span></label>
+                                    <select id="gender" class="form-input" required>
+                                        <option value="">Select Gender</option>
+                                        <option value="Male">Male</option>
+                                        <option value="Female">Female</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="mobile">Mobile Number <span class="required">*</span></label>
+                                    <input type="tel" id="mobile" class="form-input" placeholder="10-digit mobile number" pattern="[0-9]{10}" required readonly>
+                                </div>
+                                <div class="form-group">
+                                    <label for="email">Email Address <span class="required">*</span></label>
+                                    <input type="email" id="email" class="form-input" placeholder="e.g. name@example.com" required>
+                                </div>
+                            </div>
+                            <div class="step-actions">
+                                <div></div>
+                                <button type="button" class="btn btn-primary" onclick="validateAndGoToStep(2)">Next Section <i class="ri-arrow-right-line"></i></button>
+                            </div>
+                        </div>
+
+                        <!-- STEP 2: Address Details -->
+                        <div class="form-step-content" id="form-step-2">
+                            <h3 class="step-title"><i class="ri-map-pin-line"></i> Address Details</h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="state">State <span class="required">*</span></label>
+                                    <input type="text" id="state" class="form-input" placeholder="e.g. Punjab" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="district">District <span class="required">*</span></label>
+                                    <input type="text" id="district" class="form-input" placeholder="e.g. Bathinda" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="city">City <span class="required">*</span></label>
+                                    <input type="text" id="city" class="form-input" placeholder="City or Town" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="pinCode">PIN Code <span class="required">*</span></label>
+                                    <input type="text" id="pinCode" class="form-input" placeholder="6-digit postal code" pattern="[0-9]{6}" required>
+                                </div>
+                                <div class="form-group full-width">
+                                    <label for="fullAddress">Full Address <span class="required">*</span></label>
+                                    <textarea id="fullAddress" class="form-input" rows="3" placeholder="House/Office number, street details, area..." required></textarea>
+                                </div>
+                            </div>
+                            <div class="step-actions">
+                                <button type="button" class="btn btn-secondary" onclick="goToStep(1)"><i class="ri-arrow-left-line"></i> Back</button>
+                                <button type="button" class="btn btn-primary" onclick="validateAndGoToStep(3)">Next Section <i class="ri-arrow-right-line"></i></button>
+                            </div>
+                        </div>
+
+                        <!-- STEP 3: Identity & Occupation Details -->
+                        <div class="form-step-content" id="form-step-3">
+                            <h3 class="step-title"><i class="ri-contacts-book-line"></i> Identity Details</h3>
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <label for="aadhaarNum">Aadhaar Number <span class="required">*</span></label>
+                                    <input type="text" id="aadhaarNum" class="form-input" placeholder="12-digit Aadhaar card number" pattern="[0-9]{12}" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="occupation">Occupation/Designation <span class="required">*</span></label>
+                                    <select id="occupation" class="form-input" required>
+                                        <option value="">Select Role</option>
+                                        <option value="Journalist">Journalist</option>
+                                        <option value="Reporter">Reporter</option>
+                                        <option value="Editor">Editor</option>
+                                        <option value="Photojournalist">Photojournalist</option>
+                                        <option value="Freelancer">Freelance Correspondent</option>
+                                        <option value="Media Representative">Other Media Representative</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="step-actions">
+                                <button type="button" class="btn btn-secondary" onclick="goToStep(2)"><i class="ri-arrow-left-line"></i> Back</button>
+                                <button type="button" class="btn btn-primary" onclick="validateAndGoToStep(4)">Next Section <i class="ri-arrow-right-line"></i></button>
+                            </div>
+                        </div>
+
+                        <!-- STEP 4: Document Upload -->
+                        <div class="form-step-content" id="form-step-4">
+                            <h3 class="step-title"><i class="ri-upload-cloud-line"></i> Document Upload</h3>
+                            <div class="upload-grid">
+                                <div class="upload-card">
+                                    <label class="upload-label">Passport Size Photo <span class="required">*</span></label>
+                                    <div class="upload-zone" onclick="triggerFileInput('photoFile')">
+                                        <input type="file" id="photoFile" class="hidden-file-input" accept="image/*" required onchange="handleFileSelected(this, 'preview-photo')">
+                                        <div class="upload-placeholder" id="preview-photo">
+                                            <i class="ri-image-add-line"></i>
+                                            <span>Upload Photo</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="upload-card">
+                                    <label class="upload-label">Aadhaar Card Front <span class="required">*</span></label>
+                                    <div class="upload-zone" onclick="triggerFileInput('aadhaarFrontFile')">
+                                        <input type="file" id="aadhaarFrontFile" class="hidden-file-input" accept="image/*" required onchange="handleFileSelected(this, 'preview-front')">
+                                        <div class="upload-placeholder" id="preview-front">
+                                            <i class="ri-profile-line"></i>
+                                            <span>Upload Front</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="upload-card">
+                                    <label class="upload-label">Aadhaar Card Back <span class="required">*</span></label>
+                                    <div class="upload-zone" onclick="triggerFileInput('aadhaarBackFile')">
+                                        <input type="file" id="aadhaarBackFile" class="hidden-file-input" accept="image/*" required onchange="handleFileSelected(this, 'preview-back')">
+                                        <div class="upload-placeholder" id="preview-back">
+                                            <i class="ri-profile-line"></i>
+                                            <span>Upload Back</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="upload-card">
+                                    <label class="upload-label">Supporting Document (Optional)</label>
+                                    <div class="upload-zone" onclick="triggerFileInput('supportFile')">
+                                        <input type="file" id="supportFile" class="hidden-file-input" accept="image/*,application/pdf" onchange="handleFileSelected(this, 'preview-support')">
+                                        <div class="upload-placeholder" id="preview-support">
+                                            <i class="ri-file-add-line"></i>
+                                            <span>Upload Doc</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="step-actions mt-2">
+                                <button type="button" class="btn btn-secondary" onclick="goToStep(3)"><i class="ri-arrow-left-line"></i> Back</button>
+                                <button type="submit" class="btn btn-primary btn-lg">Submit Application <i class="ri-send-plane-line"></i></button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- 3. SUCCESS CONFIRMATION CARD (Shown on successful submit) -->
+                <div class="success-card fade-up" id="success-message" style="display: none;">
+                    <div class="success-icon-wrapper">
+                        <i class="ri-checkbox-circle-fill"></i>
+                    </div>
+                    <h2>Application Submitted Successfully!</h2>
+                    <p>Your accreditation process has started. Keep note of your reference number to track live status.</p>
+                    
+                    <div class="ref-box">
+                        <span class="ref-label">Reference Number</span>
+                        <span class="ref-id" id="generated-ref-id">PR20260001</span>
+                    </div>
+
+                    <div class="success-actions">
+                        <button class="btn btn-primary" onclick="copyRefCode()">Copy Reference ID</button>
+                        <button class="btn btn-secondary" onclick="switchPage('track')">Track Live Status</button>
+                    </div>
+                </div>
+
+                <!-- 4. USER DIGITAL PRESS CARD CONTAINER (Shown if logged in and has approved card) -->
+                <div id="apply-card-container" class="fade-up" style="display: none; max-width: 600px; margin: 40px auto;">
+                    <div class="text-center mb-2">
+                        <span class="section-tag">Accreditation Card</span>
+                        <h2>Digital Press Card</h2>
+                        <p>Your official media credential is active and verified.</p>
+                    </div>
+
+                    <!-- The Card Body -->
+                    <div class="press-card-body" id="press-card-body">
+                        <!-- Security Watermark pattern -->
+                        <div class="security-watermark-pattern"></div>
+                        
+                        <!-- Left: Photo & Barcode -->
+                        <div class="card-left-section">
+                            <img id="card-photo" src="" alt="Journalist Photo" class="card-photo-img">
+                            
+                            <!-- Barcode -->
+                            <div class="barcode-container">
+                                <div class="barcode-lines">
+                                    <div style="width: 2px; height: 100%; background: #000;"></div>
+                                    <div style="width: 4px; height: 100%; background: #000;"></div>
+                                    <div style="width: 1px; height: 100%; background: #000;"></div>
+                                    <div style="width: 3px; height: 100%; background: #000;"></div>
+                                    <div style="width: 1px; height: 100%; background: #000;"></div>
+                                    <div style="width: 4px; height: 100%; background: #000;"></div>
+                                    <div style="width: 2px; height: 100%; background: #000;"></div>
+                                    <div style="width: 3px; height: 100%; background: #000;"></div>
+                                </div>
+                                <span id="card-ref-barcode" class="barcode-text">PR20260001</span>
+                            </div>
+                        </div>
+
+                        <!-- Right: Details -->
+                        <div class="card-right-section">
+                            <!-- Header branding -->
+                            <div class="card-header-branding">
+                                <div>
+                                    <h4 class="card-brand-title"><i class="ri-award-fill"></i> PRESS REGISTRY BOARD</h4>
+                                    <span class="card-brand-subtitle">National Media Accreditation Board • Verified Card</span>
+                                </div>
+                                <span id="card-status-badge" class="status-badge approved">Approved</span>
+                            </div>
+
+                            <!-- User details -->
+                            <div class="card-holder-details">
+                                <div class="field-lbl">Name of Holder</div>
+                                <h3 id="card-name" class="field-val-name">Gurpreet Singh</h3>
+                                
+                                <div class="card-row">
+                                    <div>
+                                        <div class="field-lbl">Designation</div>
+                                        <span id="card-occupation" class="field-val">Journalist</span>
+                                    </div>
+                                    <div>
+                                        <div class="field-lbl">Validity Period</div>
+                                        <span id="card-validity" class="field-val">Aug 2026 - Aug 2027</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Footer note -->
+                            <div class="card-footer-branding">
+                                <span>Accrediting Authority: National Media Council</span>
+                                <span class="card-footer-secure"><i class="ri-shield-check-fill"></i> Secured ID</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card-print-actions">
+                        <button class="btn btn-primary" onclick="window.print()"><i class="ri-printer-line"></i> Print/Save PDF</button>
+                        <button class="btn btn-secondary" onclick="switchPage('track')">Track Status Details</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- TRACK APPLICATION PAGE -->
+        <section id="page-track" class="page-section">
+            <div class="container py-2">
+                <div class="track-box fade-up">
+                    <div class="text-center mb-2">
+                        <span class="section-tag">Track Credential</span>
+                        <h2>Track Registration Status</h2>
+                        <p>Enter your 10-digit application reference number below.</p>
+                    </div>
+
+                    <form id="status-track-form" onsubmit="handleTrackStatus(event)" class="track-form">
+                        <div class="track-input-group">
+                            <input type="text" id="track-ref-id" class="form-input track-input" placeholder="e.g. PR20260001" required>
+                            <button type="submit" class="btn btn-primary">Check Status <i class="ri-search-eye-line"></i></button>
+                        </div>
+                    </form>
+
+                    <!-- Application Result Status -->
+                    <div class="status-result-card mt-2 fade-up" id="status-card" style="display: none;">
+                        <div class="status-card-header">
+                            <div>
+                                <span class="label">Reference ID</span>
+                                <h4 id="status-res-ref">PR20260001</h4>
+                            </div>
+                            <span class="status-badge" id="status-res-badge">Pending</span>
+                        </div>
+                        
+                        <div class="status-details">
+                            <div class="detail-row">
+                                <span class="detail-label">Applicant Name</span>
+                                <span class="detail-val" id="status-res-name">Gurpreet Singh</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Submitted On</span>
+                                <span class="detail-val" id="status-res-date">August 2, 2026</span>
+                            </div>
+                            <div class="detail-row">
+                                <span class="detail-label">Verification Stage</span>
+                                <span class="detail-val" id="status-res-stage">Document Verification</span>
+                            </div>
+                        </div>
+
+                        <!-- Animated Status Timeline -->
+                        <div class="status-timeline mt-2">
+                            <div class="timeline-step completed" id="timeline-1">
+                                <div class="step-icon"><i class="ri-check-line"></i></div>
+                                <span class="step-lbl">Submitted</span>
+                            </div>
+                            <div class="timeline-line completed" id="timeline-line-1"></div>
+                            <div class="timeline-step" id="timeline-2">
+                                <div class="step-icon"><i class="ri-shield-user-line"></i></div>
+                                <span class="step-lbl">Verification</span>
+                            </div>
+                            <div class="timeline-line" id="timeline-line-2"></div>
+                            <div class="timeline-step" id="timeline-3">
+                                <div class="step-icon"><i class="ri-award-line"></i></div>
+                                <span class="step-lbl">Approved</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- ADMIN DASHBOARD PANEL (Demo) -->
+        <section id="page-admin" class="page-section">
+            <!-- Google Sign-In Screen Container -->
+            <div id="admin-login-card" class="success-card fade-up" style="max-width: 480px; margin: 80px auto;">
+                <div class="success-icon-wrapper" style="background-color: rgba(11, 34, 101, 0.08); color: var(--accent);">
+                    <i class="ri-shield-keyhole-line"></i>
+                </div>
+                <h2>Officer Login</h2>
+                <p>Sign in with your Google Workspace credentials to access the Accreditation Verification Queue.</p>
+                
+                <div style="margin: 24px 0 32px;">
+                    <!-- Google Sign-In Button Simulation -->
+                    <button class="btn btn-secondary btn-block" onclick="triggerGoogleSignIn()" style="border: 1px solid var(--border-color); background-color: var(--bg-primary); display: flex; justify-content: center; gap: 12px; padding: 12px 24px;">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="20" height="20">
+                            <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                            <path fill="#4285F4" d="M46.5 24c0-1.55-.15-3.24-.47-4.77H24v9.03h12.75c-.55 2.91-2.2 5.39-4.67 7.04l7.24 5.61C43.56 36.88 46.5 30.93 46.5 24z"/>
+                            <path fill="#FBBC05" d="M10.54 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59L2.56 13.22C.92 16.46 0 20.12 0 24s.92 7.54 2.56 10.78l7.98-6.19z"/>
+                            <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.24-5.61c-2.01 1.35-4.59 2.17-8.65 2.17-6.26 0-11.57-4.22-13.46-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+                        </svg>
+                        <span>Sign in with Google</span>
+                    </button>
+                </div>
+                <div style="font-size: 11px; color: var(--text-secondary);">
+                    Authorized NIC workspace emails only. To test, enter any <strong>@gmail.com</strong> address in the login popup.
+                </div>
+            </div>
+
+            <!-- Admin Console (Hidden by default until logged in) -->
+            <div id="admin-dashboard-view" class="admin-dashboard-container" style="display: none;">
+                <!-- Sidebar -->
+                <aside class="admin-sidebar">
+                    <div class="admin-user-profile">
+                        <div class="admin-avatar">
+                            <i class="ri-shield-user-fill"></i>
+                        </div>
+                        <div>
+                            <h4 id="admin-display-name">Admin Console</h4>
+                            <span id="admin-display-email">admin@presspass.org</span>
+                        </div>
+                    </div>
+                    <ul class="admin-menu">
+                        <li class="active" id="menu-dash-li"><a href="#dashboard" onclick="setAdminTab('dashboard')"><i class="ri-dashboard-3-line"></i> Dashboard</a></li>
+                        <li id="menu-apps-li"><a href="#applications" onclick="setAdminTab('applications')"><i class="ri-list-check-3"></i> Verification Console</a></li>
+                        <li style="margin-top: auto;"><a href="#logout" onclick="handleAdminLogout()" style="color: var(--danger);"><i class="ri-logout-box-r-line"></i> Sign Out</a></li>
+                    </ul>
+                </aside>
+
+                <!-- Dashboard Content Area -->
+                <main class="admin-content-area">
+                    <div class="admin-header-bar">
+                        <h3>Accreditation Console</h3>
+                        <span class="live-indicator"><span class="pulse-dot"></span> Live Demo Database</span>
+                    </div>
+
+                    <!-- TAB 1: Dashboard Stats -->
+                    <div class="admin-tab-content active" id="admin-tab-dashboard">
+                        <div class="admin-stats-grid">
+                            <div class="admin-stat-card">
+                                <div class="stat-info">
+                                    <span class="label">Total Applications</span>
+                                    <h3 id="admin-stat-total">3</h3>
+                                </div>
+                                <div class="stat-icon bg-blue"><i class="ri-folder-open-line"></i></div>
+                            </div>
+                            <div class="admin-stat-card">
+                                <div class="stat-info">
+                                    <span class="label">Pending Review</span>
+                                    <h3 id="admin-stat-pending">1</h3>
+                                </div>
+                                <div class="stat-icon bg-yellow"><i class="ri-time-line"></i></div>
+                            </div>
+                            <div class="admin-stat-card">
+                                <div class="stat-info">
+                                    <span class="label">Approved Credentials</span>
+                                    <h3 id="admin-stat-approved">1</h3>
+                                </div>
+                                <div class="stat-icon bg-green"><i class="ri-checkbox-circle-line"></i></div>
+                            </div>
+                        </div>
+
+                        <!-- Applications Table -->
+                        <div class="admin-card mt-2">
+                            <div class="admin-card-header">
+                                <h3>Active Queue</h3>
+                                <button class="btn btn-secondary btn-sm" onclick="resetDemoData()"><i class="ri-restart-line"></i> Reset Demo Data</button>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="admin-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Reference ID</th>
+                                            <th>Applicant Name</th>
+                                            <th>Phone</th>
+                                            <th>Application Date</th>
+                                            <th>Status</th>
+                                            <th>Action</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="admin-table-body">
+                                        <!-- Dynamically generated rows -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: Verification View (Documents) -->
+                    <div class="admin-tab-content" id="admin-tab-applications">
+                        <div class="admin-card">
+                            <h3>Document Verifier & Status Console</h3>
+                            <p class="description">Select an application from the Active Queue or click 'Verify' to load documents.</p>
+                            
+                            <div class="verifier-split mt-2">
+                                <!-- Application Details -->
+                                <div class="applicant-profile-card">
+                                    <h4 class="profile-header"><i class="ri-user-settings-line"></i> Profile Details</h4>
+                                    <div class="profile-fields" id="verifier-profile-fields">
+                                        <div class="profile-placeholder-text">
+                                            Select an application to view full profiles
+                                        </div>
+                                    </div>
+                                    <div class="status-action-box mt-2" id="status-action-box" style="display: none;">
+                                        <label for="admin-status-dropdown">Update Application Status</label>
+                                        <div class="status-input-row">
+                                            <select id="admin-status-dropdown" class="form-input">
+                                                <option value="Pending">Pending</option>
+                                                <option value="Under Verification">Under Verification</option>
+                                                <option value="Approved">Approved</option>
+                                                <option value="Rejected">Rejected</option>
+                                            </select>
+                                            <button class="btn btn-primary" onclick="updateCurrentApplicantStatus()">Update</button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Documents Viewer -->
+                                <div class="documents-viewer-card">
+                                    <h4><i class="ri-attachment-line"></i> Uploaded Documents</h4>
+                                    <div class="doc-links-grid" id="doc-links-grid">
+                                        <div class="profile-placeholder-text">
+                                            No active documents loaded
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </section>
+
+
+        <!-- CONTACT PAGE -->
+        <section id="page-contact" class="page-section">
+            <div class="container py-2">
+                <div class="section-header text-center fade-up">
+                    <span class="section-tag">Get in Touch</span>
+                    <h2>Contact Support & Offices</h2>
+                    <p>Have questions about press cards, accreditation rules, or corporate registrations?</p>
+                </div>
+
+                <div class="contact-grid">
+                    <!-- Contact Form -->
+                    <div class="contact-form-card fade-up">
+                        <h3>Send a Message</h3>
+                        <form id="contact-form" onsubmit="handleContactSubmit(event)">
+                            <div class="form-group">
+                                <label for="contact-name">Full Name</label>
+                                <input type="text" id="contact-name" class="form-input" placeholder="Your name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-email">Email Address</label>
+                                <input type="email" id="contact-email" class="form-input" placeholder="Your email address" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-phone">Phone Number</label>
+                                <input type="tel" id="contact-phone" class="form-input" placeholder="Your mobile number">
+                            </div>
+                            <div class="form-group">
+                                <label for="contact-message">Message</label>
+                                <textarea id="contact-message" class="form-input" rows="4" placeholder="Your message details..." required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-block">Send Message <i class="ri-mail-send-line"></i></button>
+                        </form>
+                    </div>
+
+                    <!-- Contact details -->
+                    <div class="contact-details-grid fade-up">
+                        <div class="contact-card hover-lift">
+                            <div class="card-icon"><i class="ri-phone-fill"></i></div>
+                            <h4>Call Support</h4>
+                            <p>Speak to our specialists immediately.</p>
+                            <a href="tel:8699855591" class="btn btn-secondary btn-sm"><i class="ri-phone-line"></i> +91 8699855591</a>
+                        </div>
+                        <div class="contact-card hover-lift">
+                            <div class="card-icon text-green"><i class="ri-whatsapp-fill"></i></div>
+                            <h4>WhatsApp Channel</h4>
+                            <p>Live chat support directly on mobile.</p>
+                            <a href="https://wa.me/918699855591" target="_blank" class="btn btn-whatsapp btn-sm"><i class="ri-whatsapp-line"></i> Chat WhatsApp</a>
+                        </div>
+                        <div class="contact-card hover-lift full-width">
+                            <div class="card-icon text-blue"><i class="ri-mail-fill"></i></div>
+                            <h4>Email Verification Desk</h4>
+                            <p>Send official credentials check requests or corporate queries.</p>
+                            <a href="mailto:support@presspass.org" class="contact-link-val">support@presspass.org</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Google Map Placeholder (Styled Premium Mock) -->
+                <div class="map-container fade-up mt-2">
+                    <div class="mock-map">
+                        <div class="map-glow"></div>
+                        <i class="ri-map-pin-5-fill map-pin-icon"></i>
+                        <div class="map-label">
+                            <strong>Accreditation HQ</strong>
+                            <span>GT Road, Near Bus Stand, Bathinda, Punjab</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+        <div class="container footer-container">
+            <div class="footer-brand">
+                <div class="logo-emblem"><i class="ri-award-line"></i></div>
+                <span>Press Registry Board</span>
+            </div>
+            <div class="footer-links">
+                <a href="#privacy" onclick="alert('Privacy Policy Demo: All simulated documents are kept in localStorage and never sent to any server.')">Privacy Policy</a>
+                <a href="#terms" onclick="alert('Terms & Conditions Demo: This is a frontend demo application. No legal obligations exist.')">Terms & Conditions</a>
+                <span class="divider" style="color: var(--text-secondary);">|</span>
+                <a href="#admin" onclick="switchPage('admin')" style="font-weight: 600; color: var(--accent);"><i class="ri-shield-user-line"></i> Portal Login</a>
+            </div>
+            <p class="copyright">&copy; 2026 Press Registry Board. National Media Accreditation Council. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Client Login Modal (OTP verification simulation) -->
+    <div id="login-modal-overlay" class="mobile-drawer-overlay" style="display: none; z-index: 1000;" onclick="closeLoginModal()"></div>
+    <div id="login-modal" class="success-card fade-up" style="display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: 1001; max-width: 400px; width: 90%; border-radius: 20px; box-shadow: var(--shadow-hover); border: 1px solid var(--border-color); padding: 32px 24px;">
+        <button onclick="closeLoginModal()" style="position: absolute; top: 16px; right: 16px; background: none; border: none; font-size: 20px; cursor: pointer; color: var(--text-secondary);"><i class="ri-close-line"></i></button>
+        
+        <!-- STEP 1: Enter phone -->
+        <div id="login-step-phone">
+            <div class="success-icon-wrapper" style="background-color: rgba(11, 34, 101, 0.08); color: var(--accent); width: 56px; height: 56px; font-size: 28px; margin-bottom: 16px;">
+                <i class="ri-cellphone-line"></i>
+            </div>
+            <h3 style="font-size: 20px; font-weight: 800; margin-bottom: 8px;">Client Verification</h3>
+            <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 24px;">Log in or Register to view and track your press credentials securely.</p>
+            
+            <div class="form-group" style="text-align: left; margin-bottom: 20px;">
+                <label for="login-mobile">Enter Mobile Number</label>
+                <input type="tel" id="login-mobile" class="form-input" placeholder="e.g. 8699855591" pattern="[0-9]{10}" required>
+            </div>
+            
+            <button class="btn btn-primary btn-block" onclick="sendMockOTP()">Send Verification OTP <i class="ri-arrow-right-line"></i></button>
+        </div>
+
+        <!-- STEP 2: Enter OTP -->
+        <div id="login-step-otp" style="display: none;">
+            <div class="success-icon-wrapper" style="background-color: rgba(16, 185, 129, 0.08); color: var(--success); width: 56px; height: 56px; font-size: 28px; margin-bottom: 16px;">
+                <i class="ri-chat-check-line"></i>
+            </div>
+            <h3 style="font-size: 20px; font-weight: 800; margin-bottom: 8px;">Enter Verification OTP</h3>
+            <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 24px;">A 4-digit code has been sent to your mobile number. <strong style="color: var(--accent);">Default Code: 1234</strong></p>
+            
+            <div class="form-group" style="margin-bottom: 20px;">
+                <label for="login-otp-code">Enter 4-Digit OTP</label>
+                <input type="text" id="login-otp-code" class="form-input" placeholder="e.g. 1234" pattern="[0-9]{4}" style="text-align: center; font-size: 20px; letter-spacing: 6px; font-weight: 700;" required>
+            </div>
+            
+            <button class="btn btn-primary btn-block" onclick="verifyMockOTP()">Verify & Access <i class="ri-checkbox-circle-line"></i></button>
+            <button class="btn btn-secondary btn-block" onclick="resetLoginStep()" style="margin-top: 10px;">Back</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
