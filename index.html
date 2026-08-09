@@ -611,6 +611,17 @@
                                 <span class="step-lbl">Approved</span>
                             </div>
                         </div>
+
+                        <!-- Digital Card Preview (Shown only if Approved) -->
+                        <div id="track-card-preview" style="display: none; margin-top: 24px; border-top: 1px solid var(--border-color); padding-top: 20px;">
+                            <h5 style="font-size: 13px; font-weight: 800; color: var(--accent); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px;"><i class="ri-award-line"></i> Issued Credential Card</h5>
+                            <!-- Card Body will be cloned here dynamically -->
+                            <div id="track-card-body-wrapper"></div>
+                            
+                            <div class="card-print-actions" style="margin-top: 16px;">
+                                <button type="button" class="btn btn-primary btn-sm" onclick="window.print()"><i class="ri-printer-line"></i> Print Card</button>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
