@@ -448,59 +448,68 @@ function handleTrackStatus(event) {
             // Set approved icon checks
             t3.querySelector(".step-icon").innerHTML = `<i class="ri-check-line"></i>`;
             
-            // Show and render Digital Card Preview on Track screen
+            // Show and render Card Preview on Track screen
             document.getElementById("track-card-preview").style.display = "block";
-            const photoSrc = result.docs.photo || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=60";
-            const yearSubmitted = new Date(result.dateSubmitted).getFullYear();
             
-            document.getElementById("track-card-body-wrapper").innerHTML = `
-                <div class="press-card-body" style="background: linear-gradient(135deg, #ffffff 0%, #f3f4f6 100%); border: 2px solid #000000; border-radius: 12px; position: relative; padding: 20px; display: grid; grid-template-columns: 130px 1fr; gap: 20px; min-height: 240px; border-left: 8px solid var(--accent); border-right: 8px solid var(--gold);">
-                    <div class="security-watermark-pattern"></div>
-                    <div class="card-left-section" style="display: flex; flex-direction: column; align-items: center; justify-content: space-between; border-right: 1px solid var(--border-color); padding-right: 16px;">
-                        <img src="${photoSrc}" alt="Journalist Photo" class="card-photo-img" style="width: 100px; height: 110px; border-radius: 4px; object-fit: cover; border: 2px solid var(--border-color);">
-                        <div class="barcode-container" style="display: flex; flex-direction: column; align-items: center; gap: 4px; margin-top: 8px;">
-                            <div class="barcode-lines" style="display: flex; gap: 2px; height: 28px; align-items: flex-end;">
-                                <div style="width: 2px; height: 100%; background: #000;"></div>
-                                <div style="width: 4px; height: 100%; background: #000;"></div>
-                                <div style="width: 1px; height: 100%; background: #000;"></div>
-                                <div style="width: 3px; height: 100%; background: #000;"></div>
-                                <div style="width: 1px; height: 100%; background: #000;"></div>
-                                <div style="width: 4px; height: 100%; background: #000;"></div>
-                                <div style="width: 2px; height: 100%; background: #000;"></div>
-                                <div style="width: 3px; height: 100%; background: #000;"></div>
+            if (result.cardImage) {
+                // Show uploaded card image
+                document.getElementById("track-card-body-wrapper").innerHTML = `
+                    <img id="track-uploaded-card-img" src="${result.cardImage}" style="max-width: 100%; border-radius: 12px; box-shadow: var(--shadow-soft); border: 2px solid var(--border-color);">
+                `;
+            } else {
+                // Fallback to dynamic code-based preview
+                const photoSrc = result.docs.photo || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=60";
+                const yearSubmitted = new Date(result.dateSubmitted).getFullYear();
+                
+                document.getElementById("track-card-body-wrapper").innerHTML = `
+                    <div class="press-card-body" style="background: linear-gradient(135deg, #ffffff 0%, #f3f4f6 100%); border: 2px solid #000000; border-radius: 12px; position: relative; padding: 20px; display: grid; grid-template-columns: 130px 1fr; gap: 20px; min-height: 240px; border-left: 8px solid var(--accent); border-right: 8px solid var(--gold);">
+                        <div class="security-watermark-pattern"></div>
+                        <div class="card-left-section" style="display: flex; flex-direction: column; align-items: center; justify-content: space-between; border-right: 1px solid var(--border-color); padding-right: 16px;">
+                            <img src="${photoSrc}" alt="Journalist Photo" class="card-photo-img" style="width: 100px; height: 110px; border-radius: 4px; object-fit: cover; border: 2px solid var(--border-color);">
+                            <div class="barcode-container" style="display: flex; flex-direction: column; align-items: center; gap: 4px; margin-top: 8px;">
+                                <div class="barcode-lines" style="display: flex; gap: 2px; height: 28px; align-items: flex-end;">
+                                    <div style="width: 2px; height: 100%; background: #000;"></div>
+                                    <div style="width: 4px; height: 100%; background: #000;"></div>
+                                    <div style="width: 1px; height: 100%; background: #000;"></div>
+                                    <div style="width: 3px; height: 100%; background: #000;"></div>
+                                    <div style="width: 1px; height: 100%; background: #000;"></div>
+                                    <div style="width: 4px; height: 100%; background: #000;"></div>
+                                    <div style="width: 2px; height: 100%; background: #000;"></div>
+                                    <div style="width: 3px; height: 100%; background: #000;"></div>
+                                </div>
+                                <span class="barcode-text" style="font-size: 9px; font-weight: 700; letter-spacing: 1.5px;">${result.refId}</span>
                             </div>
-                            <span class="barcode-text" style="font-size: 9px; font-weight: 700; letter-spacing: 1.5px;">${result.refId}</span>
+                        </div>
+                        <div class="card-right-section" style="display: flex; flex-direction: column; justify-content: space-between; text-align: left;">
+                            <div class="card-header-branding" style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid var(--border-color); padding-bottom: 8px; margin-bottom: 10px;">
+                                <div>
+                                    <h4 class="card-brand-title" style="font-size: 13px; font-weight: 800; color: var(--accent); display: flex; align-items: center; gap: 4px;"><i class="ri-award-fill"></i> PRESS REGISTRY BOARD</h4>
+                                    <span class="card-brand-subtitle" style="font-size: 8px; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.5px;">National Media Accreditation Board • Verified Card</span>
+                                </div>
+                                <span class="status-badge approved">Approved</span>
+                            </div>
+                            <div class="card-holder-details" style="margin-bottom: 10px;">
+                                <div class="field-lbl" style="font-size: 8.5px; color: var(--text-secondary); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">Name of Holder</div>
+                                <h3 class="field-val-name" style="font-size: 18px; font-weight: 800; color: var(--text-primary); margin-bottom: 8px;">${result.fullName}</h3>
+                                <div class="card-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+                                    <div>
+                                        <div class="field-lbl" style="font-size: 8.5px; color: var(--text-secondary); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">Designation</div>
+                                        <span class="field-val" style="font-size: 12.5px; font-weight: 700; color: var(--text-primary);">${result.occupation}</span>
+                                    </div>
+                                    <div>
+                                        <div class="field-lbl" style="font-size: 8.5px; color: var(--text-secondary); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">Validity Period</div>
+                                        <span class="field-val" style="font-size: 12.5px; font-weight: 700; color: var(--text-primary);">AUG ${yearSubmitted} - AUG ${yearSubmitted + 1}</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-footer-branding" style="border-top: 1px solid var(--border-color); padding-top: 8px; display: flex; justify-content: space-between; align-items: center; font-size: 8.5px; color: var(--text-secondary); font-weight: 700;">
+                                <span>Accrediting Authority: National Media Council</span>
+                                <span class="card-footer-secure" style="display: flex; align-items: center; gap: 3px; color: var(--success);"><i class="ri-shield-check-fill"></i> Secured ID</span>
+                            </div>
                         </div>
                     </div>
-                    <div class="card-right-section" style="display: flex; flex-direction: column; justify-content: space-between; text-align: left;">
-                        <div class="card-header-branding" style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid var(--border-color); padding-bottom: 8px; margin-bottom: 10px;">
-                            <div>
-                                <h4 class="card-brand-title" style="font-size: 13px; font-weight: 800; color: var(--accent); display: flex; align-items: center; gap: 4px;"><i class="ri-award-fill"></i> PRESS REGISTRY BOARD</h4>
-                                <span class="card-brand-subtitle" style="font-size: 8px; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.5px;">National Media Accreditation Board • Verified Card</span>
-                            </div>
-                            <span class="status-badge approved">Approved</span>
-                        </div>
-                        <div class="card-holder-details" style="margin-bottom: 10px;">
-                            <div class="field-lbl" style="font-size: 8.5px; color: var(--text-secondary); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">Name of Holder</div>
-                            <h3 class="field-val-name" style="font-size: 18px; font-weight: 800; color: var(--text-primary); margin-bottom: 8px;">${result.fullName}</h3>
-                            <div class="card-row" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
-                                <div>
-                                    <div class="field-lbl" style="font-size: 8.5px; color: var(--text-secondary); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">Designation</div>
-                                    <span class="field-val" style="font-size: 12.5px; font-weight: 700; color: var(--text-primary);">${result.occupation}</span>
-                                </div>
-                                <div>
-                                    <div class="field-lbl" style="font-size: 8.5px; color: var(--text-secondary); text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;">Validity Period</div>
-                                    <span class="field-val" style="font-size: 12.5px; font-weight: 700; color: var(--text-primary);">AUG ${yearSubmitted} - AUG ${yearSubmitted + 1}</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="card-footer-branding" style="border-top: 1px solid var(--border-color); padding-top: 8px; display: flex; justify-content: space-between; align-items: center; font-size: 8.5px; color: var(--text-secondary); font-weight: 700;">
-                            <span>Accrediting Authority: National Media Council</span>
-                            <span class="card-footer-secure" style="display: flex; align-items: center; gap: 3px; color: var(--success);"><i class="ri-shield-check-fill"></i> Secured ID</span>
-                        </div>
-                    </div>
-                </div>
-            `;
+                `;
+            }
         } else if (result.status === 'Rejected') {
             badge.classList.add("rejected");
             stageLabel.innerText = "Application Declined";
@@ -577,6 +586,10 @@ function refreshAdminDashboard() {
 }
 
 // Load selected applicant credentials into Document Verifier
+// Temporary variable for admin uploaded card image
+let tempUploadedCardImage = null;
+
+// Load selected applicant credentials into Document Verifier
 function adminVerifyApplicant(refId) {
     currentSelectedApplicantId = refId;
     const app = applications.find(a => a.refId === refId);
@@ -631,6 +644,51 @@ function adminVerifyApplicant(refId) {
     // Display Status action console and set active dropdown
     document.getElementById("status-action-box").style.display = "block";
     document.getElementById("admin-status-dropdown").value = app.status;
+    
+    // Reset file uploads
+    document.getElementById("admin-card-image-file").value = "";
+    const previewContainer = document.getElementById("admin-card-image-preview-container");
+    const previewImg = document.getElementById("admin-card-image-preview");
+    
+    if (app.cardImage) {
+        tempUploadedCardImage = app.cardImage;
+        previewImg.src = app.cardImage;
+        previewContainer.style.display = "block";
+    } else {
+        tempUploadedCardImage = null;
+        previewImg.src = "";
+        previewContainer.style.display = "none";
+    }
+    
+    toggleAdminCardUploadField();
+}
+
+// Toggle admin completed card image field visibility
+function toggleAdminCardUploadField() {
+    const status = document.getElementById("admin-status-dropdown").value;
+    const uploadGroup = document.getElementById("admin-card-upload-group");
+    
+    if (status === 'Approved') {
+        uploadGroup.style.display = "block";
+    } else {
+        uploadGroup.style.display = "none";
+    }
+}
+
+// Handle completed card image upload in admin verifier console
+function handleAdminCardImageUpload(input) {
+    const file = input.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = function(e) {
+        tempUploadedCardImage = e.target.result;
+        
+        const previewImg = document.getElementById("admin-card-image-preview");
+        previewImg.src = e.target.result;
+        document.getElementById("admin-card-image-preview-container").style.display = "block";
+    };
+    reader.readAsDataURL(file);
 }
 
 // Update current applicant status from admin dropdown console
@@ -639,10 +697,19 @@ function updateCurrentApplicantStatus() {
     
     const newStatus = document.getElementById("admin-status-dropdown").value;
     
+    if (newStatus === 'Approved' && !tempUploadedCardImage) {
+        alert("Please upload the completed card image first before approving!");
+        return;
+    }
+    
     // Update local database array
     applications = applications.map(app => {
         if (app.refId === currentSelectedApplicantId) {
-            return { ...app, status: newStatus };
+            return { 
+                ...app, 
+                status: newStatus,
+                cardImage: newStatus === 'Approved' ? tempUploadedCardImage : (app.cardImage || null)
+            };
         }
         return app;
     });
@@ -882,18 +949,33 @@ function refreshApplyPage() {
         // Show Digital ID Card!
         cardDiv.style.display = 'block';
         
-        // Populate Digital ID Card fields
-        document.getElementById('card-name').innerText = matchedApp.fullName;
-        document.getElementById('card-occupation').innerText = matchedApp.occupation;
-        document.getElementById('card-ref-barcode').innerText = matchedApp.refId;
+        const mockCardBody = document.getElementById('press-card-body');
+        const uploadedCardContainer = document.getElementById('apply-uploaded-card-container');
+        const uploadedCardImg = document.getElementById('apply-uploaded-card-img');
         
-        // Set dates
-        const yearSubmitted = new Date(matchedApp.dateSubmitted).getFullYear();
-        document.getElementById('card-validity').innerText = `AUG ${yearSubmitted} - AUG ${yearSubmitted + 1}`;
-        
-        // Photos
-        const photoSrc = matchedApp.docs.photo || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=60";
-        document.getElementById('card-photo').src = photoSrc;
+        if (matchedApp.status === 'Approved' && matchedApp.cardImage) {
+            // Show uploaded image card
+            mockCardBody.style.display = 'none';
+            uploadedCardContainer.style.display = 'block';
+            uploadedCardImg.src = matchedApp.cardImage;
+        } else {
+            // Show dynamic code-based layout
+            mockCardBody.style.display = 'grid';
+            uploadedCardContainer.style.display = 'none';
+            
+            // Populate Digital ID Card fields
+            document.getElementById('card-name').innerText = matchedApp.fullName;
+            document.getElementById('card-occupation').innerText = matchedApp.occupation;
+            document.getElementById('card-ref-barcode').innerText = matchedApp.refId;
+            
+            // Set dates
+            const yearSubmitted = new Date(matchedApp.dateSubmitted).getFullYear();
+            document.getElementById('card-validity').innerText = `AUG ${yearSubmitted} - AUG ${yearSubmitted + 1}`;
+            
+            // Photos
+            const photoSrc = matchedApp.docs.photo || "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=60";
+            document.getElementById('card-photo').src = photoSrc;
+        }
 
         // Set status badge and stamp styling on card
         const badge = document.getElementById('card-status-badge');
@@ -929,5 +1011,48 @@ function changeFontSize(action) {
     } else if (action === 'increase') {
         body.classList.add('font-increase');
     }
+}
+
+// Print/Download uploaded physical card image cleanly
+function printUploadedCard() {
+    const cardImg = document.getElementById("track-uploaded-card-img");
+    if (!cardImg || !cardImg.src) return;
+    
+    const printWindow = window.open("", "_blank");
+    printWindow.document.write(`
+        <html>
+        <head>
+            <title>Print Press Card</title>
+            <style>
+                body {
+                    margin: 0;
+                    display: flex;
+                    justify-content: center;
+                    align-items: center;
+                    height: 100vh;
+                    background-color: #fff;
+                }
+                img {
+                    max-width: 100%;
+                    max-height: 100%;
+                    object-fit: contain;
+                }
+                @media print {
+                    body {
+                        margin: 0;
+                    }
+                    img {
+                        max-width: 100%;
+                        max-height: 100%;
+                    }
+                }
+            </style>
+        </head>
+        <body>
+            <img src="${cardImg.src}" onload="window.print(); window.close();">
+        </body>
+        </html>
+    `);
+    printWindow.document.close();
 }
 

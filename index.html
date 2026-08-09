@@ -542,6 +542,11 @@
                         </div>
                     </div>
 
+                    <!-- Option B: The uploaded image card -->
+                    <div id="apply-uploaded-card-container" style="display: none; text-align: center; margin-bottom: 20px;">
+                        <img id="apply-uploaded-card-img" src="" style="max-width: 100%; border-radius: 12px; box-shadow: var(--shadow-soft); border: 2px solid var(--border-color);">
+                    </div>
+
                     <div class="card-print-actions">
                         <button class="btn btn-primary" onclick="window.print()"><i class="ri-printer-line"></i> Print/Save PDF</button>
                         <button class="btn btn-secondary" onclick="switchPage('track')">Track Status Details</button>
@@ -615,11 +620,12 @@
                         <!-- Digital Card Preview (Shown only if Approved) -->
                         <div id="track-card-preview" style="display: none; margin-top: 24px; border-top: 1px solid var(--border-color); padding-top: 20px;">
                             <h5 style="font-size: 13px; font-weight: 800; color: var(--accent); margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px;"><i class="ri-award-line"></i> Issued Credential Card</h5>
-                            <!-- Card Body will be cloned here dynamically -->
-                            <div id="track-card-body-wrapper"></div>
+                            <div id="track-card-body-wrapper" style="text-align: center;">
+                                <img id="track-uploaded-card-img" src="" style="max-width: 100%; border-radius: 12px; box-shadow: var(--shadow-soft); border: 2px solid var(--border-color);">
+                            </div>
                             
                             <div class="card-print-actions" style="margin-top: 16px;">
-                                <button type="button" class="btn btn-primary btn-sm" onclick="window.print()"><i class="ri-printer-line"></i> Print Card</button>
+                                <button type="button" class="btn btn-primary btn-sm" onclick="printUploadedCard()"><i class="ri-printer-line"></i> Print/Download Card</button>
                             </div>
                         </div>
                     </div>
@@ -744,23 +750,30 @@
                                 <!-- Application Details -->
                                 <div class="applicant-profile-card">
                                     <h4 class="profile-header"><i class="ri-user-settings-line"></i> Profile Details</h4>
-                                    <div class="profile-fields" id="verifier-profile-fields">
-                                        <div class="profile-placeholder-text">
-                                            Select an application to view full profiles
-                                        </div>
-                                    </div>
-                                    <div class="status-action-box mt-2" id="status-action-box" style="display: none;">
-                                        <label for="admin-status-dropdown">Update Application Status</label>
-                                        <div class="status-input-row">
-                                            <select id="admin-status-dropdown" class="form-input">
-                                                <option value="Pending">Pending</option>
-                                                <option value="Under Verification">Under Verification</option>
-                                                <option value="Approved">Approved</option>
-                                                <option value="Rejected">Rejected</option>
-                                            </select>
-                                            <button class="btn btn-primary" onclick="updateCurrentApplicantStatus()">Update</button>
-                                        </div>
-                                    </div>
+                                     <div class="profile-fields" id="verifier-profile-fields" style="margin-bottom: 20px;">
+                                         <div class="profile-placeholder-text">
+                                             Select an application to view full profiles
+                                         </div>
+                                     </div>
+                                     <div class="status-action-box mt-2" id="status-action-box" style="display: none;">
+                                         <label for="admin-status-dropdown">Update Application Status</label>
+                                         <div class="status-input-row" style="margin-bottom: 12px;">
+                                             <select id="admin-status-dropdown" class="form-input" onchange="toggleAdminCardUploadField()">
+                                                 <option value="Pending">Pending</option>
+                                                 <option value="Under Verification">Under Verification</option>
+                                                 <option value="Approved">Approved</option>
+                                                 <option value="Rejected">Rejected</option>
+                                             </select>
+                                             <button class="btn btn-primary" onclick="updateCurrentApplicantStatus()">Update</button>
+                                         </div>
+                                         <div id="admin-card-upload-group" style="display: none; border-top: 1px solid var(--border-color); padding-top: 12px; margin-top: 12px;">
+                                             <label style="font-size: 12px; font-weight: 700; display: block; margin-bottom: 6px;"><i class="ri-upload-2-line"></i> Upload Completed Card Image</label>
+                                             <input type="file" id="admin-card-image-file" class="form-input" accept="image/*" onchange="handleAdminCardImageUpload(this)">
+                                             <div id="admin-card-image-preview-container" style="margin-top: 10px; display: none;">
+                                                 <img id="admin-card-image-preview" src="" style="max-width: 100%; max-height: 120px; border-radius: 6px; border: 1px solid var(--border-color);">
+                                             </div>
+                                         </div>
+                                     </div>
                                 </div>
 
                                 <!-- Documents Viewer -->
